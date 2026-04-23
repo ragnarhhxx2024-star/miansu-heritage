@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>面塑技艺 · 国家级非物质文化遗产</title>
+<meta name="description" content="国家级非物质文化遗产项目——面塑技艺。传承人赵海贞老师授课，面塑成人班七日精品课程招生中。" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;700;900&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --ink:#2c1810;
+    --ink-soft:#4a3528;
+    --brown:#6d3b1a;
+    --terracotta:#a85a34;
+    --gold:#c9a961;
+    --gold-soft:#e6d3a3;
+    --rice:#f5efe0;
+    --rice-deep:#ebe3d0;
+    --paper:#faf6ec;
+    --jade:#8ba888;
+    --muted:#8a7d6b;
+    --line:#d9ccb0;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Noto Serif SC","Songti SC","STSong","SimSun","宋体",serif;
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.8;
+    font-size:16px;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4{font-family:"ZCOOL XiaoWei","STKaiti","KaiTi","华文楷体","楷体",serif;font-weight:normal;letter-spacing:.08em}
+
+  /* ===== 导航栏 ===== */
+  .nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    background:rgba(250,246,236,.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+    transition:all .3s;
+  }
+  .nav-inner{
+    max-width:1200px;margin:0 auto;padding:16px 32px;
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .brand{
+    font-family:"ZCOOL XiaoWei",serif;font-size:20px;color:var(--brown);
+    display:flex;align-items:center;gap:12px;
+  }
+  .brand-seal{
+    width:36px;height:36px;background:var(--terracotta);color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-family:"STKaiti",serif;font-size:20px;border-radius:4px;
+    box-shadow:0 2px 8px rgba(168,90,52,.3);
+  }
+  .nav-links{display:flex;gap:36px;list-style:none}
+  .nav-links a{
+    color:var(--ink-soft);text-decoration:none;font-size:15px;
+    position:relative;padding:4px 0;transition:color .3s;
+  }
+  .nav-links a:hover{color:var(--terracotta)}
+  .nav-links a::after{
+    content:'';position:absolute;bottom:0;left:50%;width:0;height:2px;
+    background:var(--gold);transition:all .3s;
+  }
+  .nav-links a:hover::after{width:100%;left:0}
+  .nav-toggle{display:none;background:none;border:none;cursor:pointer;font-size:24px;color:var(--brown)}
+
+  /* ===== Hero ===== */
+  .hero{
+    min-height:100vh;
+    display:flex;align-items:center;justify-content:center;
+    position:relative;overflow:hidden;
+    background:
+      radial-gradient(circle at 20% 30%,rgba(201,169,97,.15) 0%,transparent 50%),
+      radial-gradient(circle at 80% 70%,rgba(168,90,52,.12) 0%,transparent 50%),
+      linear-gradient(180deg,#faf6ec 0%,#f0e7d2 100%);
+  }
+  .hero::before{
+    content:'';position:absolute;inset:0;
+    background-image:
+      radial-gradient(circle,rgba(109,59,26,.04) 1px,transparent 1px);
+    background-size:28px 28px;
+    pointer-events:none;
+  }
+  .hero-inner{
+    text-align:center;z-index:2;max-width:900px;padding:0 24px;
+  }
+  .hero-tag{
+    display:inline-block;padding:6px 20px;
+    border:1px solid var(--gold);color:var(--brown);
+    font-size:13px;letter-spacing:.3em;margin-bottom:32px;
+    background:rgba(255,255,255,.4);
+  }
+  .hero-title{
+    font-size:clamp(42px,8vw,96px);
+    color:var(--brown);
+    margin-bottom:24px;
+    text-shadow:0 2px 12px rgba(109,59,26,.1);
+    letter-spacing:.15em;
+  }
+  .hero-sub{
+    font-size:clamp(16px,2vw,20px);
+    color:var(--ink-soft);
+    margin-bottom:40px;
+    letter-spacing:.2em;
+  }
+  .hero-divider{
+    width:120px;height:2px;background:var(--gold);margin:32px auto;position:relative;
+  }
+  .hero-divider::before,.hero-divider::after{
+    content:'';position:absolute;top:50%;width:8px;height:8px;
+    background:var(--gold);border-radius:50%;transform:translateY(-50%);
+  }
+  .hero-divider::before{left:-20px}
+  .hero-divider::after{right:-20px}
+  .hero-meta{
+    display:flex;gap:48px;justify-content:center;margin-top:48px;flex-wrap:wrap;
+  }
+  .hero-meta-item{text-align:center}
+  .hero-meta-num{font-family:"ZCOOL XiaoWei",serif;font-size:36px;color:var(--terracotta);display:block}
+  .hero-meta-label{font-size:13px;color:var(--muted);letter-spacing:.2em}
+  .hero-scroll{
+    position:absolute;bottom:32px;left:50%;transform:translateX(-50%);
+    color:var(--muted);font-size:12px;letter-spacing:.3em;
+    animation:bob 2s ease-in-out infinite;
+  }
+  @keyframes bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
+
+  /* ===== 通用 section ===== */
+  section{padding:100px 24px;position:relative}
+  .container{max-width:1160px;margin:0 auto}
+  .section-head{text-align:center;margin-bottom:72px}
+  .section-kicker{
+    font-size:13px;color:var(--gold);letter-spacing:.4em;
+    display:block;margin-bottom:12px;text-transform:uppercase;
+  }
+  .section-title{
+    font-size:clamp(32px,5vw,48px);color:var(--brown);
+    display:inline-block;position:relative;padding:0 36px;
+  }
+  .section-title::before,.section-title::after{
+    content:'';position:absolute;top:50%;width:24px;height:1px;background:var(--gold);
+  }
+  .section-title::before{left:0}
+  .section-title::after{right:0}
+
+  /* ===== 关于面塑 ===== */
+  .about{background:var(--paper)}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+  .about-text p{margin-bottom:20px;color:var(--ink-soft);text-indent:2em;text-align:justify}
+  .about-text p:first-child::first-letter{
+    font-family:"ZCOOL XiaoWei",serif;font-size:56px;color:var(--terracotta);
+    float:left;line-height:.9;margin:6px 8px 0 0;
+  }
+  .about-visual{
+    position:relative;aspect-ratio:4/5;
+    background:url('images/5fe765a568964a0b6647b2d1be7c4c0f.jpg') center/cover;
+    border-radius:4px;box-shadow:0 20px 60px rgba(44,24,16,.2);
+  }
+  .about-visual::after{
+    content:'';position:absolute;inset:12px;border:1px solid var(--gold);pointer-events:none;
+  }
+  .about-seal{
+    position:absolute;bottom:-20px;right:-20px;
+    width:120px;height:120px;background:var(--terracotta);color:#fff;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    font-family:"STKaiti",serif;border-radius:4px;
+    box-shadow:0 10px 30px rgba(168,90,52,.4);
+    transform:rotate(-5deg);
+  }
+  .about-seal-main{font-size:20px;letter-spacing:.1em;line-height:1.3}
+  .about-seal-sub{font-size:11px;margin-top:4px;opacity:.9;letter-spacing:.2em}
+
+  /* ===== 历史传承：中轴对称竖版时间线 ===== */
+  .history{
+    background:linear-gradient(180deg,var(--rice) 0%,var(--rice-deep) 100%);
+  }
+  .timeline{
+    position:relative;max-width:960px;margin:0 auto;padding:24px 0;
+  }
+  .timeline::before{
+    content:'';position:absolute;left:50%;top:0;bottom:0;width:2px;
+    background:linear-gradient(180deg,transparent,var(--gold) 8%,var(--gold) 92%,transparent);
+    transform:translateX(-50%);
+  }
+  .tl-card{
+    position:relative;display:grid;
+    grid-template-columns:1fr 1fr;gap:80px;
+    grid-auto-flow:dense;
+    align-items:center;
+    margin-bottom:56px;
+  }
+  .tl-era,.tl-body{grid-row:1}
+  .tl-card:last-child{margin-bottom:0}
+  .tl-dot{
+    position:absolute;left:50%;top:50%;
+    transform:translate(-50%,-50%);
+    width:16px;height:16px;border-radius:50%;background:var(--gold);
+    box-shadow:0 0 0 6px var(--rice-deep),0 0 0 8px rgba(201,169,97,.4);
+    z-index:2;
+  }
+  /* 奇数：朝代左·内容右 */
+  .tl-card:nth-child(odd) .tl-era{grid-column:1;justify-self:end;text-align:center}
+  .tl-card:nth-child(odd) .tl-body{grid-column:2;justify-self:start;text-align:left;width:100%}
+  .tl-card:nth-child(odd) .tl-body::before{
+    content:'';position:absolute;left:-7px;top:50%;
+    width:14px;height:14px;background:#fff;
+    border-left:1px solid var(--line);border-bottom:1px solid var(--line);
+    transform:translateY(-50%) rotate(45deg);
+  }
+  /* 偶数：内容左·朝代右 */
+  .tl-card:nth-child(even) .tl-era{grid-column:2;justify-self:start;text-align:center}
+  .tl-card:nth-child(even) .tl-body{grid-column:1;justify-self:end;text-align:left;width:100%}
+  .tl-card:nth-child(even) .tl-body::before{
+    content:'';position:absolute;right:-7px;top:50%;
+    width:14px;height:14px;background:#fff;
+    border-right:1px solid var(--line);border-top:1px solid var(--line);
+    transform:translateY(-50%) rotate(45deg);
+  }
+  .tl-era{
+    font-family:"ZCOOL XiaoWei",serif;font-size:36px;color:var(--terracotta);
+    letter-spacing:.15em;line-height:1.2;
+    min-width:200px;
+  }
+  .tl-body{
+    position:relative;background:#fff;border:1px solid var(--line);border-radius:4px;
+    padding:22px 28px;
+    box-shadow:0 4px 16px rgba(109,59,26,.06);
+    transition:all .3s;
+  }
+  .tl-body:hover{
+    box-shadow:0 12px 28px rgba(109,59,26,.14);
+    border-color:var(--gold);
+  }
+  .tl-body h4{
+    font-size:18px;color:var(--brown);margin-bottom:10px;
+    padding-bottom:10px;border-bottom:1px dashed var(--line);
+    letter-spacing:.08em;
+  }
+  .tl-body p{color:var(--ink-soft);font-size:14px;line-height:1.85}
+  .tl-body p strong{color:var(--terracotta);font-weight:500}
+
+  /* 历史传承：代表作品展示 */
+  .history-showcase{
+    max-width:960px;margin:0 auto 64px;
+    display:grid;grid-template-columns:260px 1fr;gap:48px;align-items:center;
+    padding:36px 40px;background:#fff;
+    border:1px solid var(--line);border-radius:4px;
+    box-shadow:0 8px 28px rgba(109,59,26,.08);
+    position:relative;
+  }
+  .history-showcase::before{
+    content:'';position:absolute;inset:8px;
+    border:1px solid rgba(201,169,97,.35);border-radius:2px;pointer-events:none;
+  }
+  .showcase-img{
+    position:relative;aspect-ratio:3/4;overflow:hidden;border-radius:2px;
+    background:var(--rice-deep);
+    box-shadow:0 6px 20px rgba(109,59,26,.18);
+  }
+  .showcase-img img{width:100%;height:100%;object-fit:cover;display:block}
+  .showcase-text .showcase-kicker{
+    font-size:12px;letter-spacing:.3em;color:var(--gold);margin-bottom:10px;
+  }
+  .showcase-text h3{
+    font-family:"ZCOOL XiaoWei",serif;font-size:30px;color:var(--terracotta);
+    letter-spacing:.15em;margin-bottom:16px;
+  }
+  .showcase-text p{
+    color:var(--ink-soft);font-size:15px;line-height:2;margin-bottom:10px;
+  }
+  .showcase-text p:last-child{margin-bottom:0}
+  .showcase-tag{
+    display:inline-block;margin-top:14px;padding:5px 14px;
+    border:1px solid var(--gold);color:var(--gold);
+    font-size:12px;letter-spacing:.2em;border-radius:2px;
+  }
+
+  /* ===== 传承人 ===== */
+  .master{background:var(--ink);color:var(--rice);position:relative;overflow:hidden}
+  .master::before{
+    content:'';position:absolute;inset:0;
+    background:radial-gradient(circle at 70% 50%,rgba(201,169,97,.08) 0%,transparent 60%);
+  }
+  .master .section-title{color:var(--gold-soft)}
+  .master .section-kicker{color:var(--gold)}
+  .master-grid{
+    display:grid;grid-template-columns:1.2fr 1.5fr;gap:64px;align-items:center;position:relative;z-index:2;
+  }
+  .master-portrait{
+    aspect-ratio:3/4;border-radius:4px;overflow:hidden;
+    background:url('images/赵海贞.png') center top/cover;
+    border:1px solid rgba(201,169,97,.3);
+    position:relative;
+  }
+  .master-portrait::before{
+    content:'';position:absolute;inset:0;
+    background:linear-gradient(180deg,transparent 60%,rgba(44,24,16,.35) 100%);
+    pointer-events:none;
+  }
+  .master-portrait::after{
+    content:'非遗面塑传承人';
+    position:absolute;bottom:20px;left:24px;right:24px;
+    color:var(--gold-soft);font-family:"ZCOOL XiaoWei",serif;
+    font-size:15px;letter-spacing:.3em;
+    text-shadow:0 2px 8px rgba(0,0,0,.6);
+    z-index:2;
+  }
+  .master-name{font-size:56px;color:var(--gold-soft);margin-bottom:8px}
+  .master-role{color:var(--gold);letter-spacing:.2em;margin-bottom:32px;font-size:15px}
+  .master-bio{color:rgba(245,239,224,.8);margin-bottom:20px;font-size:15px;line-height:2}
+  .master-credits{
+    list-style:none;margin-top:32px;padding-top:32px;
+    border-top:1px solid rgba(201,169,97,.25);
+  }
+  .master-credits li{
+    padding:10px 0;color:rgba(245,239,224,.75);font-size:14px;
+    display:flex;align-items:flex-start;gap:12px;
+  }
+  .master-credits li::before{
+    content:'·';color:var(--gold);font-size:24px;line-height:1;margin-top:-2px;
+  }
+
+  /* ===== 课程 ===== */
+  .course{background:var(--paper)}
+  .course-intro{
+    text-align:center;max-width:720px;margin:0 auto 72px;
+    color:var(--ink-soft);font-size:16px;
+  }
+  .curriculum{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:20px;margin-bottom:80px;
+  }
+  .lesson{
+    background:#fff;border-radius:4px;
+    border:1px solid var(--line);position:relative;
+    transition:all .4s;overflow:hidden;
+    display:flex;flex-direction:column;
+  }
+  .lesson:hover{
+    transform:translateY(-6px);
+    box-shadow:0 20px 40px rgba(109,59,26,.12);
+    border-color:var(--gold);
+  }
+  .lesson::before{
+    content:'';position:absolute;top:0;left:0;right:0;height:3px;
+    background:linear-gradient(90deg,var(--gold),var(--terracotta));
+    transform:scaleX(0);transform-origin:left;transition:transform .4s;z-index:2;
+  }
+  .lesson:hover::before{transform:scaleX(1)}
+  .lesson-img{
+    width:100%;aspect-ratio:4/3;overflow:hidden;background:var(--rice-deep);
+  }
+  .lesson-img img{
+    width:100%;height:100%;object-fit:cover;display:block;
+    transition:transform .5s;
+  }
+  .lesson:hover .lesson-img img{transform:scale(1.06)}
+  .lesson-body{padding:24px 28px 32px;flex:1;display:flex;flex-direction:column}
+  .lesson-num{
+    font-family:"ZCOOL XiaoWei",serif;font-size:40px;color:var(--gold);
+    line-height:1;margin-bottom:12px;opacity:.6;
+  }
+  .lesson-title{font-size:22px;color:var(--brown);margin-bottom:12px}
+  .lesson-desc{color:var(--muted);font-size:14px;line-height:1.7}
+
+  /* 收获 */
+  .benefits{
+    display:grid;grid-template-columns:1fr 1fr;gap:48px;
+    padding:64px;background:#fff;border:1px solid var(--line);border-radius:4px;
+    margin-bottom:64px;
+  }
+  .benefit-col h3{
+    font-size:24px;color:var(--brown);margin-bottom:24px;
+    padding-bottom:16px;border-bottom:1px solid var(--line);
+    display:flex;align-items:center;gap:12px;
+  }
+  .benefit-col h3::before{
+    content:'';width:8px;height:8px;background:var(--gold);border-radius:50%;
+  }
+  .benefit-col ul{list-style:none}
+  .benefit-col li{
+    padding:14px 0;color:var(--ink-soft);font-size:15px;
+    border-bottom:1px dashed var(--line);
+    padding-left:24px;position:relative;
+  }
+  .benefit-col li:last-child{border-bottom:none}
+  .benefit-col li::before{
+    content:'✦';position:absolute;left:0;color:var(--terracotta);
+  }
+  .benefit-col li strong{color:var(--brown);display:block;margin-bottom:4px}
+
+  /* 价格卡 */
+  .pricing{
+    background:linear-gradient(135deg,var(--terracotta) 0%,var(--brown) 100%);
+    color:#fff;padding:64px;border-radius:4px;text-align:center;
+    position:relative;overflow:hidden;
+  }
+  .pricing::before{
+    content:'面塑';position:absolute;top:-30px;right:-20px;
+    font-family:"ZCOOL XiaoWei",serif;font-size:240px;
+    color:rgba(255,255,255,.06);line-height:1;letter-spacing:-.1em;
+  }
+  .price-badge{
+    display:inline-block;padding:6px 20px;background:rgba(255,255,255,.15);
+    border:1px solid rgba(255,255,255,.3);font-size:13px;letter-spacing:.3em;
+    margin-bottom:20px;
+  }
+  .price-title{font-size:36px;margin-bottom:24px;position:relative;z-index:2}
+  .price-row{
+    display:flex;align-items:baseline;justify-content:center;gap:24px;
+    margin:32px 0;flex-wrap:wrap;position:relative;z-index:2;
+  }
+  .price-old{
+    font-size:24px;opacity:.6;text-decoration:line-through;
+    font-family:"ZCOOL XiaoWei",serif;
+  }
+  .price-new{
+    font-family:"ZCOOL XiaoWei",serif;font-size:72px;color:var(--gold-soft);
+  }
+  .price-new sup{font-size:24px;margin-right:4px;vertical-align:super}
+  .price-note{opacity:.85;font-size:14px;letter-spacing:.1em;margin-bottom:32px;position:relative;z-index:2}
+  .price-limit{
+    display:inline-block;padding:8px 24px;background:var(--gold);color:var(--brown);
+    font-weight:bold;letter-spacing:.2em;margin-bottom:32px;position:relative;z-index:2;
+  }
+  .cta-btn{
+    display:inline-block;padding:18px 56px;background:#fff;color:var(--terracotta);
+    text-decoration:none;font-size:16px;letter-spacing:.3em;
+    border-radius:2px;transition:all .3s;position:relative;z-index:2;
+    font-weight:500;
+  }
+  .cta-btn:hover{transform:scale(1.04);box-shadow:0 10px 30px rgba(0,0,0,.2)}
+
+  /* ===== 作品展示 ===== */
+  .gallery{background:var(--rice-deep)}
+  .gallery-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:12px;
+  }
+  .gallery-item{
+    aspect-ratio:1;overflow:hidden;border-radius:4px;position:relative;
+    cursor:pointer;background:#ddd;
+  }
+  .gallery-item:nth-child(1){grid-row:span 2;aspect-ratio:1/2}
+  .gallery-item:nth-child(6){grid-column:span 2;aspect-ratio:2/1}
+  .gallery-item img{
+    width:100%;height:100%;object-fit:cover;
+    transition:transform .8s;
+  }
+  .gallery-item:hover img{transform:scale(1.08)}
+  .gallery-item::after{
+    content:'';position:absolute;inset:0;
+    background:linear-gradient(180deg,transparent 60%,rgba(44,24,16,.5) 100%);
+    opacity:0;transition:opacity .3s;
+  }
+  .gallery-item:hover::after{opacity:1}
+
+  /* ===== 联系 ===== */
+  .contact{
+    background:linear-gradient(180deg,var(--paper) 0%,var(--rice) 100%);
+  }
+  .contact-grid{
+    display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;
+  }
+  .contact-info{}
+  .contact-lead{font-size:17px;color:var(--ink-soft);margin-bottom:40px;line-height:1.9}
+  .contact-item{
+    display:flex;gap:20px;padding:20px 0;border-bottom:1px dashed var(--line);
+    align-items:flex-start;
+  }
+  .contact-item:last-child{border-bottom:none}
+  .contact-icon{
+    width:44px;height:44px;background:var(--brown);color:var(--rice);
+    display:flex;align-items:center;justify-content:center;
+    font-family:"STKaiti",serif;font-size:18px;border-radius:50%;flex-shrink:0;
+  }
+  .contact-label{font-size:13px;color:var(--muted);letter-spacing:.2em;margin-bottom:4px}
+  .contact-value{font-size:16px;color:var(--brown);font-family:"ZCOOL XiaoWei",serif}
+
+  .signup-card{
+    background:#fff;padding:48px 40px;border-radius:4px;
+    border:1px solid var(--line);
+    box-shadow:0 10px 40px rgba(109,59,26,.08);
+  }
+  .signup-card h3{font-size:24px;color:var(--brown);margin-bottom:8px}
+  .signup-card .sub{color:var(--muted);font-size:14px;margin-bottom:28px}
+  .form-row{margin-bottom:18px}
+  .form-row label{
+    display:block;font-size:13px;color:var(--ink-soft);
+    margin-bottom:6px;letter-spacing:.1em;
+  }
+  .form-row input,.form-row textarea,.form-row select{
+    width:100%;padding:12px 16px;
+    background:var(--paper);border:1px solid var(--line);
+    font-family:inherit;font-size:15px;color:var(--ink);
+    border-radius:2px;transition:all .3s;
+  }
+  .form-row input:focus,.form-row textarea:focus,.form-row select:focus{
+    outline:none;border-color:var(--gold);background:#fff;
+    box-shadow:0 0 0 3px rgba(201,169,97,.15);
+  }
+  .form-row textarea{min-height:90px;resize:vertical}
+  .form-submit{
+    width:100%;padding:16px;background:var(--brown);color:var(--rice);
+    border:none;font-family:inherit;font-size:15px;letter-spacing:.3em;
+    cursor:pointer;border-radius:2px;transition:all .3s;
+    margin-top:8px;
+  }
+  .form-submit:hover{background:var(--terracotta)}
+
+  /* ===== 页脚 ===== */
+  footer{
+    background:var(--ink);color:rgba(245,239,224,.6);
+    padding:48px 24px 24px;text-align:center;font-size:13px;
+  }
+  .footer-brand{
+    color:var(--gold-soft);font-family:"ZCOOL XiaoWei",serif;font-size:22px;
+    margin-bottom:12px;letter-spacing:.3em;
+  }
+  .footer-line{
+    width:60px;height:1px;background:rgba(201,169,97,.3);margin:20px auto;
+  }
+  footer p{margin:4px 0;letter-spacing:.1em}
+
+  /* ===== 响应式 ===== */
+  @media (max-width:900px){
+    .nav-links{display:none}
+    .nav-links.open{
+      display:flex;position:absolute;top:100%;left:0;right:0;
+      flex-direction:column;background:var(--paper);padding:20px 24px;
+      border-bottom:1px solid var(--line);gap:16px;
+    }
+    .nav-toggle{display:block}
+    section{padding:72px 20px}
+    .about-grid,.master-grid,.contact-grid{grid-template-columns:1fr;gap:48px}
+    .about-visual{max-width:420px;margin:0 auto}
+    .benefits{grid-template-columns:1fr;padding:36px 28px;gap:32px}
+    .pricing{padding:48px 28px}
+    .price-new{font-size:56px}
+    .gallery-grid{grid-template-columns:repeat(2,1fr)}
+    .gallery-item:nth-child(1),.gallery-item:nth-child(6){grid-row:auto;grid-column:auto;aspect-ratio:1}
+    .timeline{padding:12px 0 12px 52px;max-width:100%}
+    .timeline::before{left:20px;transform:none}
+    .history-showcase{grid-template-columns:1fr;gap:28px;padding:28px 24px;margin-bottom:48px}
+    .showcase-img{max-width:240px;margin:0 auto;aspect-ratio:3/4}
+    .showcase-text{text-align:center}
+    .showcase-text h3{font-size:24px}
+    .tl-card{grid-template-columns:1fr;margin-bottom:32px}
+    .tl-card:nth-child(odd) .tl-era,.tl-card:nth-child(even) .tl-era{grid-column:1;text-align:left;padding:0 0 8px}
+    .tl-card:nth-child(odd) .tl-body,.tl-card:nth-child(even) .tl-body{grid-column:1;margin:0}
+    .tl-card:nth-child(odd) .tl-body::before,.tl-card:nth-child(even) .tl-body::before{display:none}
+    .tl-dot{position:absolute;left:-35px;top:10px;grid-column:auto;justify-self:auto}
+    .tl-era{font-size:24px}
+    .tl-body{padding:18px 20px}
+    .hero-meta{gap:24px}
+  }
+</style>
+</head>
+<body>
+
+<!-- 导航 -->
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="brand">
+      <div class="brand-seal">塑</div>
+      <span>面塑技艺 · 非遗传承</span>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">关于面塑</a></li>
+      <li><a href="#history">历史传承</a></li>
+      <li><a href="#master">传承人</a></li>
+      <li><a href="#course">课程招生</a></li>
+      <li><a href="#gallery">作品展示</a></li>
+      <li><a href="#contact">联系我们</a></li>
+    </ul>
+    <button class="nav-toggle" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
+  </div>
+</nav>
+
+<!-- Hero -->
+<header class="hero">
+  <div class="hero-inner">
+    <span class="hero-tag">2008 · 第二批国家级非遗名录</span>
+    <h1 class="hero-title">面 塑 技 艺</h1>
+    <div class="hero-divider"></div>
+    <p class="hero-sub">国家级非物质文化遗产</p>
+    <p class="hero-sub" style="opacity:.7">捏 塑 千 年 · 指 尖 传 承</p>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <span class="hero-meta-num">汉代</span>
+        <span class="hero-meta-label">源 起</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-num">2008</span>
+        <span class="hero-meta-label">国家级非遗</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-num">七日</span>
+        <span class="hero-meta-label">成人精品课</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">向 下 探 索</div>
+</header>
+
+<!-- 关于面塑 -->
+<section id="about" class="about">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-kicker">ABOUT  MIANSU</span>
+      <h2 class="section-title">关 于 面 塑</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>面塑，又称"捏面人"、"捏粉"、"江米人"，是以面粉、糯米粉为原料，通过揉、捏、搓、刻、塑等手法，创作出人物、花鸟、走兽、神佛等形象的民间工艺。</p>
+        <p>它脱胎于民间面花食品，历经千载，承载着中国人的生活仪式与审美情趣——是研究历史、考古、民俗、雕塑、美学不可忽视的实物资料。</p>
+        <p>黄河流域的面塑古朴粗犷、豪放深厚；长江流域则细致优美、精巧灵动。一指一掌间，尽显中华文化之温度。</p>
+      </div>
+      <div class="about-visual">
+        <div class="about-seal">
+          <div class="about-seal-main">非 遗<br/>面 塑</div>
+          <div class="about-seal-sub">NATIONAL HERITAGE</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 历史传承 -->
+<section id="history" class="history">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-kicker">HISTORY  &  HERITAGE</span>
+      <h2 class="section-title">千 年 流 芳</h2>
+    </div>
+
+    <div class="history-showcase">
+      <div class="showcase-img">
+        <img src="images/关羽.png" alt="面塑作品 · 关羽像" loading="lazy"/>
+      </div>
+      <div class="showcase-text">
+        <div class="showcase-kicker">MASTERPIECE · 面 塑 瑰 宝</div>
+        <h3>关 公 像</h3>
+        <p>一袭青袍，美髯及胸，手执青龙偃月——忠义千秋的武圣人，于指尖之间凝成永恒。</p>
+        <p>衣袂翻飞处见南派之灵动，须眉分明间含北派之沉雄，正是千年面塑"南北合流"的生动注脚。</p>
+        <span class="showcase-tag">代 表 作 品</span>
+      </div>
+    </div>
+
+    <div class="timeline">
+
+      <div class="tl-card">
+        <div class="tl-era">汉 代</div>
+        <div class="tl-dot"></div>
+        <div class="tl-body">
+          <h4>源 · 初现雏形</h4>
+          <p>面塑艺术在汉代已有文字记载，脱胎于民间面花食品，开启千年传承之旅。</p>
+        </div>
+      </div>
+
+      <div class="tl-card">
+        <div class="tl-era">唐 代</div>
+        <div class="tl-dot"></div>
+        <div class="tl-body">
+          <h4>存 · 现存最早实物</h4>
+          <p>新疆吐鲁番出土永徽四年（653年）面制女俑头、男俑像与面猪——现存最早的古代面人。</p>
+        </div>
+      </div>
+
+      <div class="tl-card">
+        <div class="tl-era">宋 代</div>
+        <div class="tl-dot"></div>
+        <div class="tl-body">
+          <h4>盛 · 节令风俗</h4>
+          <p>《东京梦华录》载"甲胄人物"、"戏曲人物"、"孩儿鸟兽"等，可谓"奇巧百端"。</p>
+        </div>
+      </div>
+
+      <div class="tl-card">
+        <div class="tl-era">清 代</div>
+        <div class="tl-dot"></div>
+        <div class="tl-body">
+          <h4>兴 · 流派纷呈</h4>
+          <p>面塑艺术在清代达到鼎盛，形成黄河流域与长江流域两大风格体系，代代相传。</p>
+        </div>
+      </div>
+
+      <div class="tl-card">
+        <div class="tl-era">2 0 0 8</div>
+        <div class="tl-dot"></div>
+        <div class="tl-body">
+          <h4>承 · 列入国家级非遗</h4>
+          <p>面塑技艺被列入<strong>第二批国家级非遗名录</strong>，正式成为中华文化瑰宝。</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- 传承人 -->
+<section id="master" class="master">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-kicker">INHERITOR</span>
+      <h2 class="section-title">传 · 承 · 人</h2>
+    </div>
+    <div class="master-grid">
+      <div class="master-portrait"></div>
+      <div class="master-info">
+        <div class="master-name">赵 海 贞</div>
+        <div class="master-role">国 家 级 非 遗 面 塑 传 承 人</div>
+        <p class="master-bio">
+          深耕面塑技艺数十年，以指为笔，以面为墨。作品形神兼备，融汇南北流派之长，
+          在传统技法基础上融入当代审美，让古老非遗焕发新的生机。
+        </p>
+        <p class="master-bio">
+          多年来致力于非遗进社区、面塑走进课堂的传承工作，以"传艺、传心、传文化"为使命，
+          愿以七日光阴，引你入门，开启一段指尖上的千年雅趣。
+        </p>
+        <ul class="master-credits">
+          <li>国家级非物质文化遗产项目——面塑技艺代表性传承人</li>
+          <li>长期开展非遗进社区、非遗进校园公益教学活动</li>
+          <li>作品多次参与国内外非遗展览与文化交流活动</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 课程招生 -->
+<section id="course" class="course">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-kicker">COURSE  ENROLLMENT</span>
+      <h2 class="section-title">成 人 班 · 七 日 精 品 课</h2>
+    </div>
+
+    <p class="course-intro">
+      从 0 到 1，和面、配色到捏、搓、刻、压，全面掌握面塑基础技法。<br/>
+      七日课程，七件作品，带你从手作小白蜕变为匠心之人——让面塑不再是"手残党"的难题。
+    </p>
+
+    <div class="curriculum">
+      <div class="lesson">
+        <div class="lesson-img"><img src="images/course-1-tools.jpg" alt="工具与基础" loading="lazy"/></div>
+        <div class="lesson-body">
+          <div class="lesson-num">壹</div>
+          <h3 class="lesson-title">工具与基础</h3>
+          <p class="lesson-desc">认识塑形刀、剪刀、棍棒等面塑工具；学习面团特性与基础调色，制作简单叶片入门。</p>
+        </div>
+      </div>
+      <div class="lesson">
+        <div class="lesson-img"><img src="images/course-2-yuzijiang.jpg" alt="鱼子酱" loading="lazy"/></div>
+        <div class="lesson-body">
+          <div class="lesson-num">贰</div>
+          <h3 class="lesson-title">鱼 子 酱</h3>
+          <p class="lesson-desc">学习圆形、水滴塑形技巧；掌握由浅入深的上色方法，初见多肉神韵。</p>
+        </div>
+      </div>
+      <div class="lesson">
+        <div class="lesson-img"><img src="images/course-3-laozhuang.jpg" alt="多肉老桩" loading="lazy"/></div>
+        <div class="lesson-body">
+          <div class="lesson-num">叁</div>
+          <h3 class="lesson-title">多肉老桩</h3>
+          <p class="lesson-desc">学习树质化杆子的纹理刻画与着色技法，呈现老桩苍劲古朴之美。</p>
+        </div>
+      </div>
+      <div class="lesson">
+        <div class="lesson-img"><img src="images/course-4-jingye.jpg" alt="静夜" loading="lazy"/></div>
+        <div class="lesson-body">
+          <div class="lesson-num">肆</div>
+          <h3 class="lesson-title">静 夜</h3>
+          <p class="lesson-desc">叶片的高级塑形技巧与渐变上色，打造逼真"爆盆"状态。</p>
+        </div>
+      </div>
+      <div class="lesson">
+        <div class="lesson-img"><img src="images/course-5-mogu.jpg" alt="小蘑菇" loading="lazy"/></div>
+        <div class="lesson-body">
+          <div class="lesson-num">伍</div>
+          <h3 class="lesson-title">小 蘑 菇</h3>
+          <p class="lesson-desc">塑造小蘑菇的各种形态，从菌盖到菌柄，于细节中见童趣。</p>
+        </div>
+      </div>
+      <div class="lesson">
+        <div class="lesson-img"><img src="images/course-6-xiangcha.jpg" alt="香插" loading="lazy"/></div>
+        <div class="lesson-body">
+          <div class="lesson-num">陆</div>
+          <h3 class="lesson-title">香 插</h3>
+          <p class="lesson-desc">简约设计，以一朵花的仪态，承载线香的优雅——实用与艺术的结合。</p>
+        </div>
+      </div>
+      <div class="lesson">
+        <div class="lesson-img"><img src="images/course-7-shi.jpg" alt="柿·事如意" loading="lazy"/></div>
+        <div class="lesson-body">
+          <div class="lesson-num">柒</div>
+          <h3 class="lesson-title">柿 · 事 如 意</h3>
+          <p class="lesson-desc">总结前几课技法，完成寓意美好的"柿子"作品，收官之作送你好彩头。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 收获 -->
+    <div class="benefits">
+      <div class="benefit-col">
+        <h3>个人收益 · 内在富足</h3>
+        <ul>
+          <li><strong>极致解压与心流体验</strong>专注指尖创作，有效放空大脑，享受沉浸式手作治愈。</li>
+          <li><strong>审美与专注力提升</strong>在观察、模仿与创造中，观察力、色彩搭配与空间感同步精进。</li>
+          <li><strong>满满的成就感</strong>从一团面到栩栩如生，每一次完成都带来强烈的自我肯定。</li>
+        </ul>
+      </div>
+      <div class="benefit-col">
+        <h3>未来可能 · 商业社交</h3>
+        <ul>
+          <li><strong>有趣的副业技能</strong>作品可作为独特装饰品、礼物售卖，开启一份小而美的创意副业。</li>
+          <li><strong>独特的社交货币</strong>让你在朋友中成为"有趣的人"，作品是馈赠亲友的佳品。</li>
+          <li><strong>亲子关系催化剂</strong>若有孩子，这门手艺是绝佳的亲子活动，共创美好时光。</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 价格卡 -->
+    <div class="pricing">
+      <div class="price-badge">LIMITED  OFFER</div>
+      <h3 class="price-title">七 日 精 品 实 训 课</h3>
+      <div class="price-row">
+        <div class="price-old">￥1986</div>
+        <div class="price-new"><sup>￥</sup>986</div>
+      </div>
+      <p class="price-note">包 含 全 部 材 料 费 及 操 作 工 具</p>
+      <div class="price-limit">★ 限 时 特 惠 · 仅 限 前 31 名 ★</div>
+      <br/>
+      <a href="#contact" class="cta-btn">立 即 报 名</a>
+    </div>
+  </div>
+</section>
+
+<!-- 作品展示 -->
+<section id="gallery" class="gallery">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-kicker">WORKS  &  GALLERY</span>
+      <h2 class="section-title">作 品 · 雅 集</h2>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item"><img src="images/a4885bfc3b1b906fa9d51fc74f9c6893.jpg" alt="面塑作品"/></div>
+      <div class="gallery-item"><img src="images/40907c246f15c0d0520d8ced560ec8d7.jpg" alt="面塑作品"/></div>
+      <div class="gallery-item"><img src="images/5e113829f70e6dc5296818d0bd29273b.jpg" alt="面塑作品"/></div>
+      <div class="gallery-item"><img src="images/813fb8cb05d75c2b4fe0ee721c5ea08c.jpg" alt="面塑作品"/></div>
+      <div class="gallery-item"><img src="images/a49ea6a5daab6085f6bc81a3d1b22345.jpg" alt="面塑作品"/></div>
+      <div class="gallery-item"><img src="images/ae4458247ce5490c5a7117b004a9a1bb.jpg" alt="面塑作品"/></div>
+      <div class="gallery-item"><img src="images/d51d76dbe2ffb4605128dcea69b638f3.jpg" alt="面塑作品"/></div>
+      <div class="gallery-item"><img src="images/5fe765a568964a0b6647b2d1be7c4c0f.jpg" alt="面塑作品"/></div>
+      <div class="gallery-item"><img src="images/gallery-9-pink-cascade.jpg" alt="面塑作品"/></div>
+      <div class="gallery-item"><img src="images/gallery-10-green-trio.jpg" alt="面塑作品"/></div>
+    </div>
+  </div>
+</section>
+
+<!-- 联系 -->
+<section id="contact" class="contact">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-kicker">CONTACT  US</span>
+      <h2 class="section-title">报 名 · 咨 询</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <p class="contact-lead">
+          欢迎所有热爱传统文化、向往手作时光的朋友加入我们。<br/>
+          无论您是零基础的初学者，还是有意深入了解非遗面塑的爱好者——<br/>
+          请通过以下方式与我们取得联系。
+        </p>
+
+        <div class="contact-item">
+          <div class="contact-icon">电</div>
+          <div>
+            <div class="contact-label">TELEPHONE</div>
+            <div class="contact-value">131 4348 2239</div>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon">微</div>
+          <div>
+            <div class="contact-label">WECHAT</div>
+            <div class="contact-value">131 4348 2239（同手机号）</div>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon">址</div>
+          <div>
+            <div class="contact-label">ADDRESS</div>
+            <div class="contact-value">石家庄市胜利南街塔坛商贸城 12 号楼</div>
+          </div>
+        </div>
+
+      </div>
+
+      <form class="signup-card" onsubmit="handleSubmit(event)">
+        <h3>预 约 报 名</h3>
+        <p class="sub">填写信息后老师将第一时间与您联系</p>
+
+        <div class="form-row">
+          <label>姓 名</label>
+          <input type="text" name="name" required placeholder="您的称呼" />
+        </div>
+        <div class="form-row">
+          <label>联 系 电 话</label>
+          <input type="tel" name="phone" required placeholder="请留下可联系到您的电话" />
+        </div>
+        <div class="form-row">
+          <label>微 信 号（选填）</label>
+          <input type="text" name="wechat" placeholder="方便添加微信沟通课程详情" />
+        </div>
+        <div class="form-row">
+          <label>意 向 课 程</label>
+          <select name="course">
+            <option>面塑成人班 · 七日精品课</option>
+            <option>非遗进社区 · 公益体验课</option>
+            <option>团体 / 亲子定制课程</option>
+            <option>其他 / 咨询</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label>留 言</label>
+          <textarea name="note" placeholder="可告诉我们您的基础、期待或疑问"></textarea>
+        </div>
+        <button class="form-submit" type="submit">提 交 报 名</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- 页脚 -->
+<footer>
+  <div class="footer-brand">面 塑 技 艺</div>
+  <p>国家级非物质文化遗产 · 第二批名录</p>
+  <div class="footer-line"></div>
+  <p>传 承 千 年 · 指 尖 匠 心</p>
+  <p style="margin-top:16px;opacity:.5">© 非遗面塑技艺传承工作室  All rights reserved.</p>
+</footer>
+
+<script>
+  // 滚动时导航栏样式
+  window.addEventListener('scroll',()=>{
+    const nav=document.querySelector('.nav');
+    if(window.scrollY>50){
+      nav.style.boxShadow='0 2px 20px rgba(109,59,26,.08)';
+    }else{
+      nav.style.boxShadow='none';
+    }
+  });
+
+  // 点击链接关闭移动端菜单
+  document.querySelectorAll('.nav-links a').forEach(a=>{
+    a.addEventListener('click',()=>{
+      document.getElementById('navLinks').classList.remove('open');
+    });
+  });
+
+  // 表单提交（占位）
+  function handleSubmit(e){
+    e.preventDefault();
+    alert('感谢您的报名！\n\n我们已收到您的预约信息，老师将在 24 小时内与您联系。\n\n（提示：表单后端接口需由您配置，当前仅为前端演示）');
+    e.target.reset();
+  }
+
+  // 画廊图片点击放大（简易）
+  document.querySelectorAll('.gallery-item').forEach(item=>{
+    item.addEventListener('click',()=>{
+      const src=item.querySelector('img').src;
+      const modal=document.createElement('div');
+      modal.style.cssText='position:fixed;inset:0;background:rgba(44,24,16,.9);display:flex;align-items:center;justify-content:center;z-index:1000;cursor:pointer;padding:24px';
+      modal.innerHTML=`<img src="${src}" style="max-width:92%;max-height:92%;border-radius:4px;box-shadow:0 20px 60px rgba(0,0,0,.5)"/>`;
+      modal.onclick=()=>modal.remove();
+      document.body.appendChild(modal);
+    });
+  });
+</script>
+
+</body>
+</html>
